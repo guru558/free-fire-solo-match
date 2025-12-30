@@ -1,0 +1,199 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Fire Solo Match - Pongal Special</title>
+
+<style>
+/* 🌾 Pongal Festival Background */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #f9d423, #ff4e50, #4caf50);
+    background-size: 400% 400%;
+    animation: pongalBg 10s ease infinite;
+    color: white;
+}
+
+@keyframes pongalBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 🔥 Animated Title */
+.title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 25px 0;
+    color: #fff200;
+    text-shadow:
+        0 0 5px #ff9800,
+        0 0 15px #ff5722,
+        0 0 30px #ff0000;
+    animation: glow 1.5s infinite alternate, zoom 3s infinite;
+}
+
+@keyframes glow {
+    from {
+        text-shadow:
+            0 0 5px #ff9800,
+            0 0 15px #ff5722,
+            0 0 25px #ff0000;
+    }
+    to {
+        text-shadow:
+            0 0 10px #fff176,
+            0 0 25px #ff9800,
+            0 0 45px #ff0000;
+    }
+}
+
+@keyframes zoom {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* Card */
+.container {
+    max-width: 420px;
+    margin: auto;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+/* Info */
+.info {
+    background: rgba(255, 152, 0, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Form */
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 5px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background: linear-gradient(to right, #ffeb3b, #ff9800);
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Player List */
+h3 {
+    text-align: center;
+    margin-top: 20px;
+    color: #ffeb3b;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+ul li {
+    background: rgba(255,255,255,0.1);
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #eee;
+    margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="title">FREE FIRE SOLO MATCH</h1>
+
+<div class="container">
+
+    <div class="info">
+        🌾 <b>Pongal Special Tournament</b><br>
+        💰 <b>Entry Fee:</b> ₹20 <br>
+        👥 <b>Minimum Players:</b> 50 <br>
+        🎮 <b>Mode:</b> SOLO
+    </div>
+
+    <label>Player Name</label>
+    <input type="text" id="playerName" placeholder="Enter player name">
+
+    <label>Free Fire User ID</label>
+    <input type="number" id="playerUID" placeholder="Enter FF UID">
+
+    <button onclick="register()">REGISTER NOW</button>
+
+    <h3>📋 Registered Players</h3>
+    <ul id="playerList"></ul>
+
+    <div class="footer">
+        🌾 Happy Pongal | © 2025 Free Fire Tournament
+    </div>
+
+</div>
+
+<script>
+let count = 0;
+
+function register() {
+    let name = document.getElementById("playerName").value.trim();
+    let uid  = document.getElementById("playerUID").value.trim();
+
+    if (name === "" || uid === "") {
+        alert("Please enter Player Name and UID");
+        return;
+    }
+
+    if (count >= 50) {
+        alert("Registration Full!");
+        return;
+    }
+
+    count++;
+    let li = document.createElement("li");
+    li.innerText = count + ". " + name + " | UID: " + uid;
+    document.getElementById("playerList").appendChild(li);
+
+    document.getElementById("playerName").value = "";
+    document.getElementById("playerUID").value = "";
+}
+</script>
+
+</body>
+</html>
